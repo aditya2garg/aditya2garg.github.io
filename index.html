@@ -70,6 +70,8 @@ nav .lk a:hover{color:var(--ink)}
 .fig{position:relative;aspect-ratio:600/540;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.hl{display:flex;gap:8px;align-items:flex-start;margin:10px 0 0;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--acc);border-radius:10px;background:var(--card);font-size:14.5px;font-weight:500}
+.hl::before{content:"★";color:var(--acc)}
 .cap{font-size:13px;color:var(--mute);margin-top:8px}
 .flow{stroke-dasharray:5 7;animation:run 1.6s linear infinite}
 @keyframes run{to{stroke-dashoffset:-24}}
@@ -193,6 +195,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         </svg>
       </div>
       <p class="cap">How the agent platform I built for Indeed Marketing handles a request, and what each part runs on.</p>
+      <p class="hl">Recommended by the CMO to present at the GRO org AI Spotlight town hall (<span class="n">6K+</span> employees).</p>
     </div>
   </div>
   <div class="stats">
