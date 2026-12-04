@@ -213,10 +213,19 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
   <p class="sub">Production systems at Indeed, plus one thing I built for myself. Each card says what changed because of it.</p>
   <div class="feat">
     <article class="card">
-      <div class="th"><svg viewBox="0 0 400 200" aria-hidden="true">
-        <circle cx="70" cy="100" r="22" fill="var(--acc)"/><g stroke="var(--acc)" stroke-width="2" fill="none"><path d="M92 100C150 100 160 40 220 40"/><path d="M92 100H220"/><path d="M92 100C150 100 160 160 220 160"/><path d="M262 40C300 40 300 100 330 100"/><path d="M262 100H330"/><path d="M262 160C300 160 300 100 330 100"/></g>
-        <g fill="var(--card)" stroke="var(--rule)"><rect x="220" y="24" width="42" height="32" rx="6"/><rect x="220" y="84" width="42" height="32" rx="6"/><rect x="220" y="144" width="42" height="32" rx="6"/></g>
-        <circle cx="342" cy="100" r="12" fill="var(--num)"/></svg></div>
+      <div class="th"><svg viewBox="0 0 400 200" aria-label="Agent platform routing to three data domains: marketing claims, jobseeker marketing analytics and marketing technology data streams">
+        <g stroke="var(--acc)" stroke-width="2" fill="none"><path d="M70 100C100 100 100 40 128 40"/><path d="M70 100H128"/><path d="M70 100C100 100 100 160 128 160"/><path d="M324 40C350 40 345 100 362 100"/><path d="M324 100H362"/><path d="M324 160C350 160 345 100 362 100"/></g>
+        <circle cx="50" cy="100" r="20" fill="var(--acc)"/><text x="50" y="104" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--bg)">Agent</text>
+        <g><rect x="128" y="17" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
+        <g transform="translate(140 28)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
+        <text x="174" y="37" font-size="12.5" font-weight="700">Marketing claims</text><text x="174" y="52" font-size="10.5" fill="var(--mute)">Approved Data Hub</text></g>
+        <g><rect x="128" y="77" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
+        <g transform="translate(140 88)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></g>
+        <text x="174" y="97" font-size="12.5" font-weight="700">Jobseeker Marketing</text><text x="174" y="112" font-size="10.5" fill="var(--mute)">Analytics</text></g>
+        <g><rect x="128" y="137" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
+        <g transform="translate(140 148)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/><path d="M2 13c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/><path d="M2 19c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/></g>
+        <text x="174" y="157" font-size="12.5" font-weight="700">Marketing Technology</text><text x="174" y="172" font-size="10.5" fill="var(--mute)">Data streams</text></g>
+        <circle cx="372" cy="100" r="10" fill="var(--num)"/></svg></div>
       <div class="bd"><span class="eb">Agentic AI · Indeed</span><h3>Agent platform for Indeed Marketing</h3>
         <p>A Python and Kubernetes platform that connects OpenAI, Anthropic, Snowflake Cortex and Glean through MCP. An intent router sends each prompt to the right Snowflake agent and semantic views. Low-confidence prompts fall back to a human, and a Slack Bolt service logs every route, error and rating.</p>
         <p class="res">In daily use across Indeed Marketing.</p>
