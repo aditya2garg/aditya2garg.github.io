@@ -75,15 +75,24 @@ nav .lk a{color:var(--mute);text-decoration:none;font-size:14.5px;padding:10px 0
 nav .lk a:hover{color:var(--ink)}
 .tg{width:40px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px)}
-.term{display:inline-block;width:min(100%,440px);border:1px solid var(--rule);border-radius:10px;background:#02041c;color:#e6ebff;font:500 14px/1.5 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
-.term .tb{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#0d142f;border-bottom:1px solid #21345e;font-size:12px;color:#a3acd0}
+.term{margin-top:26px;width:100%;max-width:620px;border:1px solid var(--rule);border-radius:12px;background:#02041c;color:#e6ebff;font:400 14px/1.6 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;box-shadow:0 8px 28px rgba(0,0,0,.22)}
+.term .tb{display:flex;align-items:center;gap:6px;padding:8px 12px;background:#0d142f;border-bottom:1px solid #21345e;font-size:12px;color:#a3acd0}
 .term .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
 .term .tb span{margin-left:8px}
-.term .tl{padding:10px 12px;min-height:43px;white-space:nowrap;overflow:hidden;text-overflow:clip}
-.term .pr{color:#8fa3ef}
-.cur{display:inline-block;width:8px;height:1.1em;margin-left:2px;vertical-align:-3px;background:#bfe3ff;animation:bl 1s steps(1) infinite}
-@keyframes bl{50%{opacity:0}}
-@media(prefers-reduced-motion:reduce){.cur{animation:none}}
+.tout{padding:12px 14px 0;max-height:240px;min-height:96px;overflow-y:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.tout .ln{margin:0}.tout .cmd{color:#e6ebff}.tout .pr,.tin .pr{color:#8fa3ef;margin-right:8px;white-space:nowrap}
+.tout .dim{color:#a3acd0}.tout .ok{color:#7ee2a8}.tout .hi{color:#bfe3ff}
+.tout button.tl{all:unset;cursor:pointer;color:#bfe3ff;text-decoration:underline;text-underline-offset:3px}
+.tout button.tl:focus-visible{outline:2px solid #8fa3ef;outline-offset:2px}
+.tin{display:flex;align-items:center;padding:6px 14px 12px}
+.tin input{flex:1;min-width:0;background:transparent;border:0;color:#e6ebff;font:inherit;font-size:16px;caret-color:#bfe3ff;outline:none;padding:4px 0}
+.tin input::placeholder{color:#55618a}
+.term:focus-within{border-color:#8fa3ef}
+.tchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;max-width:620px}
+.tchips button{min-height:36px;padding:0 12px;border-radius:8px;border:1px solid var(--rule);background:var(--card);color:var(--ink);font:500 13px "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
+.tchips button:hover{border-color:var(--acc)}
+.flash{outline:3px solid var(--acc);outline-offset:4px;transition:outline-color 1.2s}
+@media(max-width:640px){.tin{display:none}.tout{padding-bottom:12px;max-height:200px}}
 .badge{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border:1px solid var(--rule);border-radius:99px;font-size:13.5px;color:var(--mute);background:var(--card)}
 .badge::before{content:"";width:8px;height:8px;border-radius:50%;background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.18)}
 .id{display:flex;align-items:center;gap:20px;flex-wrap:wrap}
@@ -175,8 +184,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 <div class="glow"><header class="wrap" id="top">
   <div class="hero">
     <div>
-      <div class="id"><img class="av" src="headshot.jpg" width="112" height="112" alt="Aditya Garg"><div><div class="term" role="status" aria-label="Open to Agentic AI Engineer, AI Engineer and Analytics Engineer roles"><div class="tb"><i></i><i></i><i></i><span>aditya@portfolio: ~</span></div><div class="tl"><span class="pr">&gt;</span> <span id="ty">open_to("Agentic AI Engineer")</span><span class="cur" aria-hidden="true"></span></div></div>
-      <h1 style="margin-top:12px">Aditya Garg</h1></div></div>
+      <div class="id"><img class="av" src="headshot.jpg" width="112" height="112" alt="Aditya Garg"><div><h1>Aditya Garg</h1></div></div>
       <p class="tag">AI engineer building agents people at work rely on, and the evals that prove they're right.</p>
       <p class="lede">At Indeed I work on the infrastructure behind Crystal, the company-wide AI agent: the evaluations that gate its releases, the semantic layer it queries, and the skills it calls. Before that I spent seven years in analytics and data engineering, which is why I care whether an answer is correct, not just whether it sounds correct.</p>
       <p class="meta">Austin, TX · San Francisco Bay Area · Remote</p>
@@ -184,6 +192,12 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
         <a class="btn pri" href="#work">See the work</a>
         <a class="ib" href="https://www.linkedin.com/in/aditya2garg/" aria-label="LinkedIn" title="LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z" fill="#0A66C2"/></svg></a><a class="ib" href="https://github.com/aditya2garg" aria-label="GitHub" title="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12" fill="var(--ink)"/></svg></a><a class="ib" href="https://public.tableau.com/app/profile/adityagarg/vizzes" aria-label="Tableau Public" title="Tableau Public"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M11.654.174V2.377H9.682v.58h1.972V5.16h.696V2.957h1.97v-.58h-1.97V.174h-.348zm6.03 2.262l-.002 1.623v1.623h-2.957v.927h2.957v3.188H18.725l.011-1.582.02-1.576 1.465-.02 1.46-.01v-.927H18.728V2.436h-.522zm-12.407.06V5.686H2.291v.925H5.277V9.801h.985V6.61h3.013v-.925H6.262V2.496H5.77zm6.086 5.27v3.593H8.06v1.188h3.304v3.596h1.28v-3.596H15.953v-1.188H12.643V7.766h-.637zm9.721 1.55v2.221h-2.012v.811h2.012v2.261h.887v-2.261H24v-.811h-2.029V9.317h-.422zm-19.111.131V11.621H0v.621H1.973v2.194H2.64v-2.194h2v-.62H2.609V9.446h-.318zm15.709 4.516v3.254h-3.016v.927h3.016v3.217h1.072v-3.216H21.74v-.928H18.754v-3.254h-.533zm-12.463.008v3.246H2.262v.928h2.957v3.189H6.32v-3.189h2.955v-.928H6.32V13.97h-.55zm6.316 4.578l.002 1.103v1.1H9.566v.812h1.971v2.262h.928l.012-1.119.017-1.143H14.463v-.812h-2V18.549h-.465z" fill="#E97627"/></svg></a>
       </div>
+      <div class="term" id="term">
+        <div class="tb"><i></i><i></i><i></i><span>aditya@portfolio: ~</span></div>
+        <div class="tout" id="tout" role="log" aria-live="polite" aria-label="Terminal output"></div>
+        <form class="tin" id="tin" autocomplete="off"><label class="pr" for="tcmd">aditya@portfolio:~$</label><input id="tcmd" type="text" spellcheck="false" autocapitalize="off" aria-label="Type a command, for example help" placeholder="type help"></form>
+      </div>
+      <div class="tchips" role="group" aria-label="Terminal commands"><button type="button" data-c="whoami">whoami</button><button type="button" data-c="projects">projects</button><button type="button" data-c="skills --top">skills</button><button type="button" data-c="experience">experience</button><button type="button" data-c="open_to">open_to</button><button type="button" data-c="contact">contact</button><button type="button" data-c="help">help</button></div>
     </div>
     <div>
       <div class="fig" role="img" aria-label="Diagram of an agent request path: a prompt goes to an intent router, then to Snowflake agents, semantic views and MCP tools, through guardrails, and out as an answer scored by an offline eval suite.">
@@ -379,9 +393,7 @@ const bs=document.querySelectorAll('.flt button');
 bs.forEach(b=>b.addEventListener('click',()=>{bs.forEach(x=>x.setAttribute('aria-pressed',x===b));const f=b.dataset.f;more.querySelectorAll('.card').forEach(c=>c.hidden=!(f==='all'||c.dataset.f===f))}));
 const S=[['AI and agents',['OpenAI','Claude','LangChain','LangGraph','MCP','RAG','Agent evals','Snowflake Cortex','Glean','n8n']],['Languages and tools',['Python','SQL','R','JavaScript','Shell','REST APIs','Git','Jupyter','Cursor','Postman']],['Data engineering',['Snowflake','Spark','Airflow','dbt','BigQuery','Redshift','PostgreSQL','Elasticsearch','IICS']],['Cloud and observability',['AWS','GCP','Azure','Kubernetes','Terraform','Datadog','Splunk']],['Analytics',['Causal inference','Forecasting','Prophet','Tableau','Experiment design']],['Certifications',['AWS Cloud Practitioner','Tableau Desktop Specialist','Google Cloud Essentials']]];
 document.getElementById('sk').innerHTML=S.map(([h,l])=>`<div class="box"><h3>${esc(h)}</h3><div class="chips">${l.map(chip).join('')}</div></div>`).join('')+'';
-const ty=document.getElementById('ty');
-const L=['open_to("Agentic AI Engineer")','open_to("AI Engineer")','open_to("Analytics Engineer")','ship(agents, evals=True)','where = ["Austin", "Bay Area", "Remote"]'];
-if(ty&&!matchMedia('(prefers-reduced-motion: reduce)').matches){let li=0,ci=L[0].length,del=true;const step=()=>{const w=L[li];if(del){ci--;ty.textContent=w.slice(0,ci);if(ci<=0){del=false;li=(li+1)%L.length}setTimeout(step,ci<=0?350:28)}else{ci++;ty.textContent=L[li].slice(0,ci);if(ci>=L[li].length){del=true;setTimeout(step,2200)}else setTimeout(step,55)}};setTimeout(step,2600)}
+
 const r=document.documentElement,tg=document.getElementById('tg');
 try{const s=localStorage.getItem('theme');if(s&&!r.dataset.theme)r.dataset.theme=s}catch(e){}
 tg.addEventListener('click',()=>{const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');const nx=cur==='light'?'dark':'light';r.dataset.theme=nx;try{localStorage.setItem('theme',nx)}catch(e){}});
@@ -405,6 +417,43 @@ document.addEventListener('click',e=>{
   const fb=e.target.closest('.flt button');
   if(fb)track('filter_projects',{filter:fb.textContent.trim()});
 });
+
+{
+const out=document.getElementById('tout'),form=document.getElementById('tin'),inp=document.getElementById('tcmd');
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const E=x=>String(x).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+const slug=t=>t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const cards=()=>[...document.querySelectorAll('article.card')].map(c=>{const h=c.querySelector('h3');const t=h?h.textContent.trim():'';if(!c.id)c.id='p-'+slug(t);return{id:c.id,t,el:c}});
+const line=(html,cls)=>{const d=document.createElement('p');d.className='ln'+(cls?' '+cls:'');d.innerHTML=html;out.appendChild(d);out.scrollTop=out.scrollHeight};
+const echo=c=>line('<span class="pr">aditya@portfolio:~$</span><span class="cmd">'+E(c)+'</span>');
+const go=id=>{const el=document.getElementById(id);if(!el)return;if(el.hidden){const all=document.querySelector('.flt button[data-f=all]');all&&all.click()}el.scrollIntoView({behavior:RM?'auto':'smooth',block:'center'});el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)};
+const C={
+ help:()=>{line('Commands:','hi');line('  whoami        who I am\n  projects      list projects (click to jump)\n  skills        all skills   ·  skills --top\n  experience    where I have worked\n  open_to       roles I am looking for\n  contact       email me\n  clear         clear the screen','dim')},
+ whoami:()=>{line('Aditya Garg, AI engineer at Indeed.');line('I build AI agents people at work rely on, and the evals that prove they’re right.','dim');line('Austin, TX · San Francisco Bay Area · Remote','dim')},
+ projects:()=>{const L=cards();line('Projects ('+L.length+'):','hi');line(L.map(c=>'<button type="button" class="tl" data-go="'+E(c.id)+'">→ '+E(c.t)+'</button>').join('\n'))},
+ 'skills --top':()=>line('Python · AI agents · MCP · LLM evals · RAG · Snowflake · SQL'),
+ skills:()=>{document.querySelectorAll('#sk .box').forEach(b=>{const h=b.querySelector('h3');const it=[...b.querySelectorAll('.chips span')].map(x=>x.textContent.trim());line('<span class="hi">'+E(h?h.textContent:'')+'</span>: '+E(it.join(' · ')))})},
+ experience:()=>{document.querySelectorAll('#experience .job').forEach(j=>{const h=j.querySelector('h3'),w=j.querySelector('.when');if(h&&h.textContent.trim()!=='Education')line('<span class="hi">'+E(h.textContent.trim())+'</span>  <span class="dim">'+E(w?w.textContent.trim():'')+'</span>')})},
+ open_to:()=>{line('open_to("Agentic AI Engineer")\nopen_to("AI Engineer")\nopen_to("Analytics Engineer")');line('Austin, TX · San Francisco Bay Area · Remote','dim')},
+ contact:()=>{line('Opening email… aditya2garg@gmail.com','ok');line('Also: <button type="button" class="tl" data-href="https://www.linkedin.com/in/aditya2garg/">LinkedIn</button> · <button type="button" class="tl" data-href="https://github.com/aditya2garg">GitHub</button>');setTimeout(()=>{location.href='mailto:aditya2garg@gmail.com'},400)},
+ clear:()=>{out.innerHTML=''},
+ 'sudo hire aditya':()=>{line('[sudo] password for recruiter: ********','dim');line('Permission granted. Excellent decision.','ok');line('Next step: <button type="button" class="tl" data-c="contact">contact</button>')},
+ ls:()=>line('about  work/  experience/  skills/  contact','dim'),
+ pwd:()=>line('/home/aditya/portfolio','dim'),
+ exit:()=>line('There is no exit, only <button type="button" class="tl" data-c="contact">contact</button>.','dim')
+};
+const AL={'skills -t':'skills --top',top:'skills --top','hire':'sudo hire aditya','hire aditya':'sudo hire aditya',email:'contact',jobs:'experience',cls:'clear',roles:'open_to'};
+const hist=[];let hi=0;
+const run=(raw,src)=>{const c=raw.trim().replace(/\s+/g,' ');if(!c)return;if(src!=='auto')track('terminal_command',{command:c.toLowerCase().slice(0,40),source:src});echo(c);hist.push(c);hi=hist.length;
+ let k=c.toLowerCase();k=AL[k]||k;
+ if(C[k])C[k]();else if(k.startsWith('sudo'))line('Nice try. Only <span class="hi">sudo hire aditya</span> works here.','dim');else line('command not found: '+E(c)+'. Type <button type="button" class="tl" data-c="help">help</button>.','dim')};
+form.addEventListener('submit',e=>{e.preventDefault();run(inp.value,'typed');inp.value=''});
+inp.addEventListener('keydown',e=>{if(e.key==='ArrowUp'&&hist.length){hi=Math.max(0,hi-1);inp.value=hist[hi];e.preventDefault()}else if(e.key==='ArrowDown'&&hist.length){hi=Math.min(hist.length,hi+1);inp.value=hist[hi]||'';e.preventDefault()}else if(e.key==='Tab'&&inp.value){const m=Object.keys(C).filter(x=>x.startsWith(inp.value.toLowerCase()));if(m.length===1){inp.value=m[0];e.preventDefault()}}});
+document.querySelector('.tchips').addEventListener('click',e=>{const b=e.target.closest('button[data-c]');if(b)run(b.dataset.c,'chip')});
+out.addEventListener('click',e=>{const b=e.target.closest('button.tl');if(!b)return;if(b.dataset.go){track('terminal_command',{command:'open project',project_name:b.textContent.replace('→','').trim(),source:'link'});go(b.dataset.go)}else if(b.dataset.c)run(b.dataset.c,'link');else if(b.dataset.href){window.open(b.dataset.href,'_blank','noopener')}});
+document.getElementById('term').addEventListener('click',e=>{if(!e.target.closest('button')&&getSelection().isCollapsed&&matchMedia('(min-width:641px)').matches)inp.focus({preventScroll:true})});
+if(RM){run('whoami','auto')}else{let i=0;const w='whoami';const t=()=>{if(i<w.length){inp.value+=w[i++];setTimeout(t,110)}else setTimeout(()=>{inp.value='';run(w,'auto')},250)};setTimeout(t,700)}
+}
 const cpm=document.getElementById('cpm');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aditya2garg@gmail.com');cpm.textContent='Email copied';track('copy_email',{link_location:'contact'})}catch(e){cpm.textContent='Copy blocked, use the address above'}setTimeout(()=>cpm.textContent='',2200)});
 }
 </script>
