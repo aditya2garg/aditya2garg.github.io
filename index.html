@@ -11,7 +11,7 @@
 <link rel="icon" href="headshot.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@500;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: direct engineer's portfolio, evidence first, every claim carries its number.
    IDEA: an engineering dashboard of shipped work: request flow, eval scores, before/after, counterfactual.
@@ -46,7 +46,7 @@ nav .lk a{color:var(--mute);text-decoration:none;font-size:14.5px;padding:10px 0
 nav .lk a:hover{color:var(--ink)}
 .tg{width:40px;height:40px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--ink);cursor:pointer;font-size:16px}
 .hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center;padding-top:clamp(40px,6vw,80px)}
-.term{display:inline-block;width:min(100%,440px);border:1px solid var(--rule);border-radius:10px;background:#02041c;color:#e6ebff;font:500 14px/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+.term{display:inline-block;width:min(100%,440px);border:1px solid var(--rule);border-radius:10px;background:#02041c;color:#e6ebff;font:500 14px/1.5 "JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;overflow:hidden;box-shadow:0 6px 24px rgba(0,0,0,.18)}
 .term .tb{display:flex;align-items:center;gap:6px;padding:7px 10px;background:#0d142f;border-bottom:1px solid #21345e;font-size:12px;color:#a3acd0}
 .term .tb i{width:10px;height:10px;border-radius:50%;background:#ff5f57}.term .tb i:nth-child(2){background:#febc2e}.term .tb i:nth-child(3){background:#28c840}
 .term .tb span{margin-left:8px}
@@ -70,6 +70,7 @@ nav .lk a:hover{color:var(--ink)}
 .fig{position:relative;aspect-ratio:600/540;border:1px solid var(--rule);border-radius:16px;background:var(--card)}
 .fig svg{position:absolute;inset:0;width:100%;height:100%}
 svg text{font-family:Inter,sans-serif;fill:var(--ink)}
+.fig svg text{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:-.02em}
 .hl{margin:10px 0 0;padding:10px 14px;border:1px solid var(--rule);border-left:3px solid var(--acc);border-radius:10px;background:var(--card);font-size:14.5px;font-weight:500}
 .hl::before{content:"★";color:var(--acc);margin-right:8px}
 .cap{font-size:13px;color:var(--mute);margin-top:8px}
