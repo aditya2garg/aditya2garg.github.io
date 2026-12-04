@@ -202,6 +202,30 @@ nav{z-index:10}
 .js-rv .rv{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
 .js-rv .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.glw{display:none}.js-rv .rv{opacity:1;transform:none;transition:none}.fig .nd rect{transition:none}}
+
+.fl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+.flv{position:sticky;top:76px;align-self:start;z-index:2}
+.flfig{aspect-ratio:600/540}
+.flctl{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.flpos{font:500 13px "JetBrains Mono",monospace;color:var(--mute);margin-left:4px}
+.fled{margin-top:10px;border:1px solid var(--rule);border-radius:12px;background:var(--card);padding:12px 14px;font-size:14.5px;min-height:5.2em}
+.fled b{color:var(--acc)}.fled .mono2{font:500 12.5px "JetBrains Mono",monospace;color:var(--num);display:block;margin-bottom:4px}
+.fls{display:flex;flex-direction:column;gap:0}
+.fs{min-height:62vh;display:flex;flex-direction:column;justify-content:center;padding:18px 0;opacity:.35;transition:opacity .35s}
+.fs.act{opacity:1}
+.fs h3{font-size:22px;margin:6px 0 10px}
+.fs p{margin:0 0 10px;max-width:60ch}
+.fsn{font:500 13px "JetBrains Mono",monospace;color:var(--acc)}
+.fsh{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font:500 13px "JetBrains Mono",monospace;color:var(--num)}
+.fsh span{font:600 11.5px Inter,sans-serif;color:var(--bg);background:var(--acc);padding:2px 8px;border-radius:99px}
+.eh{fill:none;stroke:transparent;stroke-width:18;cursor:pointer;pointer-events:stroke;outline:none}
+.ebd circle{fill:var(--card);stroke:var(--acc);stroke-width:1.5}
+.ebd text{font:700 10px Inter,sans-serif;fill:var(--acc);pointer-events:none}
+.ebd{cursor:pointer;outline:none}
+.ebd:hover circle,.ebd:focus-visible circle,.ebd.sel circle{fill:var(--acc)}.ebd:hover text,.ebd:focus-visible text,.ebd.sel text{fill:var(--bg)}
+.flfig .ed.hv{stroke:var(--num);stroke-width:3.5}
+@media(max-width:900px){.fl{grid-template-columns:minmax(0,1fr)}.flv{top:58px;background:var(--bg);padding:6px 0 8px}.flfig{aspect-ratio:auto;height:30vh}.flctl{margin-top:6px}.fled{display:none;min-height:0;font-size:13.5px}.fled.show{display:block}.fs{min-height:70vh;justify-content:flex-end}}
+@media(prefers-reduced-motion:reduce){.fs{transition:none}}
 [hidden]{display:none!important}
 @media(max-width:900px){.hero,.contact{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.more,.sk{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:640px){.edu,.feat,.more,.sk,.soft{grid-template-columns:minmax(0,1fr)}nav .lk a.opt{display:none}.fig{aspect-ratio:1/1}}
@@ -253,7 +277,7 @@ nav{z-index:10}
         </svg>
       </div>
       <p class="cap">How the agent platform I built for Indeed Marketing handles a request, and what each part runs on.</p>
-      <div class="archp"><div class="archc"><button type="button" class="btn sm" id="play">▶ Play a request</button><span class="archs" id="archs">Click any part of the diagram</span></div>
+      <div class="archp"><div class="archc"><a class="btn sm" id="play" href="#flow">Walk through a request ↓</a><span class="archs" id="archs">Or click any part of the diagram</span></div>
       <div class="archd" id="archd" aria-live="polite"><b>How it works.</b> A request moves from the prompt, through the intent router, to Snowflake agents, semantic views or MCP tools, then through guardrails to an answer that the eval suite scores.</div></div>
       <p class="hl">Recommended by the CMO to present at the GRO org (<span class="n">6K+</span> employees) AI Spotlight town hall (Oct ’25).</p>
     </div>
@@ -265,6 +289,19 @@ nav{z-index:10}
     <div><strong>$300K</strong><span>saved by catching a DDoS on an ML platform</span></div>
   </div>
 </header></div>
+<section id="flow"><div class="wrap">
+  <h2>How a request flows</h2>
+  <p class="sub">Scroll to follow one request through the agent platform. Click any arrow in the diagram to see what passes between two parts and why.</p>
+  <div class="fl">
+    <div class="flv"><div class="flsticky">
+      <div class="fig flfig" id="flowfig" aria-label="Agent platform diagram. Arrows are buttons that explain each handoff."></div>
+      <div class="flctl"><button type="button" class="btn sm" id="fprev" aria-label="Previous step">← Prev</button><button type="button" class="btn sm pri" id="fplay">▶ Play</button><button type="button" class="btn sm" id="fnext" aria-label="Next step">Next →</button><span class="flpos" id="flpos">Step 1 of 8</span></div>
+      <div class="fled" id="fled" aria-live="polite"><b>Tip.</b> Click an arrow to see the handoff it represents.</div>
+    </div></div>
+    <div class="fls"><article class="fs" data-i="0" data-n="prompt" data-e=""><div class="fsn">Step 1 of 8</div><h3>Prompt: The question comes in</h3><p class="fsh"><span>Handoff</span>Employee → Slack Bolt app → intent router</p><p>An employee asks a question in plain language. The Slack Bolt app, built in Python and running on an Enterprise Multi-Tenancy Kubernetes wrapper, receives it and hands the prompt to the intent router.</p></article><article class="fs" data-i="1" data-n="router" data-e="p-r"><div class="fsn">Step 2 of 8</div><h3>Intent router: Work out what is being asked</h3><p class="fsh"><span>Handoff</span>Prompt → intent router</p><p>The router classifies the intent and decides where the question should go. If confidence is under 80%, it does not guess: YAML-defined fallback logic kicks in and the prompt goes to a human-in-the-loop review. Feedback on earlier responses is used to refine the agent’s reasoning.</p></article><article class="fs" data-i="2" data-n="sv" data-e="r-sv"><div class="fsn">Step 3 of 8</div><h3>Semantic views and skills: Match the intent to governed definitions</h3><p class="fsh"><span>Handoff</span>Intent router → semantic views and skills</p><p>Routing is built on the semantic layer. Legacy semantic models were migrated into dynamic semantic views, so each intent maps to a view or skill that defines its metrics consistently. The views are built in Snowflake and Python and versioned in Git.</p></article><article class="fs" data-i="3" data-n="sf" data-e="r-sf"><div class="fsn">Step 4 of 8</div><h3>Snowflake agents: Query the data</h3><p class="fsh"><span>Handoff</span>Intent router → Snowflake Cortex Agents → semantic views</p><p>Data questions go to Snowflake Cortex Agents. The agents query the semantic views on their own, so answers come from the same governed definitions every time, not from hand-written queries.</p></article><article class="fs" data-i="4" data-n="mcp" data-e="r-mcp"><div class="fsn">Step 5 of 8</div><h3>MCP tools: Call models and search</h3><p class="fsh"><span>Handoff</span>Intent router → MCP → OpenAI, Anthropic, Snowflake Cortex, Glean</p><p>When a question needs a model, a tool or company search, the platform makes tool calls over the Model Context Protocol. MCP connects OpenAI, Anthropic, Snowflake Cortex and Glean, which enables tool calling and structured reasoning across them.</p></article><article class="fs" data-i="5" data-n="guard" data-e="sf-g sv-g mcp-g"><div class="fsn">Step 6 of 8</div><h3>Guardrails and logging: Check and record everything</h3><p class="fsh"><span>Handoff</span>Agents and tools → guardrails → logs</p><p>Every result passes through guardrails. Execution runs with least-privilege access. The Slack Bolt app streams the response and logs the full request and response payload, the routing path, errors and user feedback in one place.</p></article><article class="fs" data-i="6" data-n="answer" data-e="g-a"><div class="fsn">Step 7 of 8</div><h3>Answer: Respond to the employee</h3><p class="fsh"><span>Handoff</span>Guardrails → employee in Slack</p><p>The answer streams back to the employee. Their feedback on it is captured with the rest of the log and feeds the human-in-the-loop loop described in step 2.</p></article><article class="fs" data-i="7" data-n="answer" data-e=""><div class="fsn">Step 8 of 8</div><h3>Evals: Prove it before it ships</h3><p class="fsh"><span>Handoff</span>Logged traffic → offline eval suite → release gate</p><p>Offline, sampled real user traffic is scored by the eval suite with LLM-as-a-judge and golden sets on tool-call accuracy and answer correctness. Every release is gated on these evals, so regressions are caught before employees see them.</p></article></div>
+  </div>
+</div></section>
+
 
 <section id="work"><div class="wrap">
   <h2>Selected work</h2>
@@ -489,21 +526,9 @@ const nd=n=>fig.querySelector('.nd[data-n="'+n+'"]'),ed=e=>fig.querySelector('.e
 const det=document.getElementById('archd'),st=document.getElementById('archs'),pb=document.getElementById('play');
 const clr=()=>fig.querySelectorAll('.on,.sel').forEach(x=>x.classList.remove('on','sel'));
 const show=(n,pre)=>{const d=D[n];if(!d)return;det.innerHTML='<b>'+(pre?pre+' ':'')+d[0]+'.</b> '+d[1]};
-let timer=null,run=0;
-const stop=()=>{clearTimeout(timer);timer=null;pb.textContent='▶ Play a request'};
-fig.querySelectorAll('.nd').forEach(g=>{const f=()=>{stop();clr();g.classList.add('sel');show(g.dataset.n);st.textContent='Click another part, or play a request';track('diagram_node_click',{node:g.dataset.n})};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
-const routes=[['sv','r-sv','sv-g'],['sf','r-sf','sf-g'],['mcp','r-mcp','mcp-g']];
-pb.addEventListener('click',()=>{
- if(timer){stop();return}
- const r=routes[run++%routes.length];
- const steps=[[['prompt'],[]],[['router'],['p-r']],[[r[0]],[r[1]]],[['guard'],[r[2]]],[['answer'],['g-a']]];
- track('diagram_play',{route:r[0]});pb.textContent='■ Stop';let i=0;
- const step=()=>{if(i>=steps.length){stop();st.textContent='Play again to see a different route';return}
-  if(RM2)clr();else fig.querySelectorAll('.sel').forEach(x=>x.classList.remove('sel'));
-  if(i===0)clr();
-  const [ns,es]=steps[i];ns.forEach(n=>nd(n).classList.add('on'));es.forEach(e=>ed(e).classList.add('on'));
-  show(ns[0],'Step '+(i+1)+' of '+steps.length+':');st.textContent='Playing a request';i++;timer=setTimeout(step,RM2?2600:1700)};
- step()});
+const stop=()=>{};
+fig.querySelectorAll('.nd').forEach(g=>{const f=()=>{stop();clr();g.classList.add('sel');show(g.dataset.n);st.textContent='Click another part, or walk through a request';track('diagram_node_click',{node:g.dataset.n})};g.addEventListener('click',f);g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}})});
+
 }
 /* scroll reveal */
 if('IntersectionObserver' in window&&!RM2){
@@ -523,9 +548,9 @@ if(gw&&!RM2&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=0,y=0
 const cp=document.getElementById('cpk'),ci=document.getElementById('cpki'),cl=document.getElementById('cpkl'),kb=document.getElementById('kbtn');
 let items=[],sel=0,last=null;
 const jump=id=>{const el=document.getElementById(id);if(el){if(el.hidden){const a=document.querySelector('.flt button[data-f=all]');a&&a.click()}el.scrollIntoView({behavior:RM2?'auto':'smooth',block:id==='top'?'start':'center'});if(el.tagName==='ARTICLE'){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}};
-const build=()=>{const S=[['Top','top','Section'],['Selected work','work','Section'],['Experience','experience','Section'],['Skills','skills','Section'],['Contact','contact','Section']].map(([t,id,k])=>({t,k,f:()=>jump(id)}));
+const build=()=>{const S=[['Top','top','Section'],['How a request flows','flow','Section'],['Selected work','work','Section'],['Experience','experience','Section'],['Skills','skills','Section'],['Contact','contact','Section']].map(([t,id,k])=>({t,k,f:()=>jump(id)}));
  const P=[...document.querySelectorAll('article.card')].map(c=>{const h=c.querySelector('h3'),t=h?h.textContent.trim():'';if(!c.id)c.id='p-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const eb=c.querySelector('.eb');return{t,k:'Project',s:eb?eb.textContent:'',f:()=>jump(c.id)}});
- const A=[{t:'Play the agent diagram',k:'Action',f:()=>{jump('arch');setTimeout(()=>{const b=document.getElementById('play');b&&b.textContent.startsWith('▶')&&b.click()},RM2?0:450)}},
+ const A=[{t:'Walk through a request (agent diagram)',k:'Action',f:()=>{jump('flow');setTimeout(()=>{const b=document.getElementById('fplay');b&&b.click()},RM2?0:600)}},
   {t:'Copy email address',k:'Action',f:()=>{navigator.clipboard&&navigator.clipboard.writeText('aditya2garg@gmail.com').catch(()=>{})}},
   {t:'Email Aditya',k:'Link',f:()=>{location.href='mailto:aditya2garg@gmail.com'}},
   {t:'LinkedIn',k:'Link',f:()=>window.open('https://www.linkedin.com/in/aditya2garg/','_blank','noopener')},
@@ -548,6 +573,47 @@ ci.addEventListener('keydown',e=>{if(e.key==='ArrowDown'){sel=Math.min(items.len
 cl.addEventListener('click',e=>{const li=e.target.closest('li[data-i]');li&&pick(+li.dataset.i)});
 cp.addEventListener('click',e=>{if(e.target.dataset.x)close()});
 if(/Mac|iPhone|iPad/.test(navigator.platform||'')===false&&kb)kb.querySelector('kbd').textContent='Ctrl K';
+}
+
+{
+const ff=document.getElementById('flowfig'),src=document.querySelector('#arch svg');
+if(ff&&src){
+const RM3=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const svg=src.cloneNode(true);svg.querySelectorAll('[id]').forEach(x=>{if(x.id==='ar')x.id='ar2'});svg.querySelectorAll('[marker-end]').forEach(x=>x.setAttribute('marker-end','url(#ar2)'));
+svg.querySelectorAll('.nd').forEach(g=>{g.removeAttribute('tabindex');g.removeAttribute('role');g.removeAttribute('aria-label')});
+ff.appendChild(svg);
+const EX={"p-r": ["Prompt → Intent router", "The employee’s question, as plain text, from the Slack Bolt app.", "The router has to understand the intent before anything can be looked up."], "r-sv": ["Intent router → Semantic views and skills", "The classified intent, mapped to the semantic view or skill that covers it.", "Semantic views give every metric one governed definition, so the same question always resolves the same way."], "r-sf": ["Intent router → Snowflake agents", "A data question, routed to the Snowflake Cortex Agent for that domain.", "The agents query the semantic views on their own, so answers come from governed data instead of hand-written queries."], "r-mcp": ["Intent router → MCP tools", "Tool calls over the Model Context Protocol to OpenAI, Anthropic, Snowflake Cortex or Glean.", "Some questions need a model, a tool or company search rather than a single data query. MCP gives them one standard way to call those tools."], "sf-g": ["Snowflake agents → Guardrails", "Query results returned from the semantic views.", "Results only come back through least-privilege access, and every step is logged."], "sv-g": ["Semantic views → Guardrails", "Metric definitions and skill outputs used to build the answer.", "Keeps the answer tied to governed definitions and records which view or skill was used."], "mcp-g": ["MCP tools → Guardrails", "Model responses and search results from the tool calls.", "Tool output is checked and logged before anything reaches the employee."], "g-a": ["Guardrails → Answer", "The response, streamed back to the employee, with the full request and response payload, routing path and feedback logged.", "Streaming keeps answers fast. The logs feed human-in-the-loop review and the offline evals."]};
+const NS='http://www.w3.org/2000/svg';const hit=document.createElementNS(NS,'g');svg.appendChild(hit);
+const led=document.getElementById('fled');
+const showE=(k,src)=>{const e=EX[k];if(!e)return;svg.querySelectorAll('.ebd.sel,.ed.hv').forEach(x=>x.classList.remove('sel','hv'));const p=svg.querySelector('.ed[data-e="'+k+'"]');p&&p.classList.add('hv');const b=svg.querySelector('.ebd[data-e="'+k+'"]');b&&b.classList.add('sel');
+ led.innerHTML='<span class="mono2">'+e[0]+'</span><b>What passes:</b> '+e[1]+' <b>Why:</b> '+e[2];if(src){track('flow_edge_click',{edge:k,source:src});led.classList.add('show');clearTimeout(led._t);led._t=setTimeout(()=>led.classList.remove('show'),7000)}};
+let n=0;svg.querySelectorAll('.ed').forEach(p=>{const k=p.dataset.e;if(!EX[k])return;n++;
+ const h=document.createElementNS(NS,'path');h.setAttribute('d',p.getAttribute('d'));h.setAttribute('class','eh');hit.appendChild(h);
+ const L=p.getTotalLength(),m=p.getPointAtLength(L*0.5);
+ const b=document.createElementNS(NS,'g');b.setAttribute('class','ebd');b.dataset.e=k;b.setAttribute('tabindex','0');b.setAttribute('role','button');b.setAttribute('aria-label','Explain handoff: '+EX[k][0]);
+ b.innerHTML='<circle cx="'+m.x+'" cy="'+m.y+'" r="9"/><text x="'+m.x+'" y="'+(m.y+3.5)+'" text-anchor="middle">i</text>';hit.appendChild(b);
+ const f=()=>showE(k,'click');h.addEventListener('click',f);b.addEventListener('click',f);b.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();f()}});
+ h.addEventListener('mouseenter',()=>showE(k));b.addEventListener('mouseenter',()=>showE(k))});
+const steps=[...document.querySelectorAll('.fs')],pos=document.getElementById('flpos'),seen=new Set();let cur=-1,auto=null;
+const set=i=>{if(i===cur)return;cur=i;steps.forEach((s,j)=>s.classList.toggle('act',j===i));
+ svg.querySelectorAll('.on').forEach(x=>x.classList.remove('on'));const st=steps[i];
+ const ns=st.dataset.n.split(' ');if(i===3)ns.push('sv');ns.forEach(k=>{const g=svg.querySelector('.nd[data-n="'+k+'"]');g&&g.classList.add('on')});
+ (st.dataset.e||'').split(' ').filter(Boolean).forEach(k=>{const p=svg.querySelector('.ed[data-e="'+k+'"]');p&&p.classList.add('on')});
+ const e1=(st.dataset.e||'').split(' ').filter(Boolean)[0];if(e1)showE(e1);else led.innerHTML='<b>'+st.querySelector('h3').textContent+'.</b> '+st.querySelector('.fsh').textContent.replace('Handoff','Handoff: ');
+ pos.textContent='Step '+(i+1)+' of '+steps.length;if(!seen.has(i)){seen.add(i);track('flow_step_view',{step:i+1})}};
+const goTo=i=>{i=Math.max(0,Math.min(steps.length-1,i));set(i);steps[i].scrollIntoView({behavior:RM3?'auto':'smooth',block:matchMedia('(max-width:900px)').matches?'end':'center'})};
+if('IntersectionObserver' in window){const io=new IntersectionObserver(es=>{es.forEach(en=>{if(en.isIntersecting&&!auto)set(+en.target.dataset.i)})},{rootMargin:matchMedia('(max-width:900px)').matches?'-62% 0px -30% 0px':'-45% 0px -45% 0px'});steps.forEach(s=>io.observe(s))}
+set(0);
+const pl=document.getElementById('fplay');
+const stopA=()=>{clearInterval(auto);auto=null;pl.textContent='▶ Play'};
+document.getElementById('fprev').addEventListener('click',()=>{stopA();goTo(cur-1);track('flow_nav',{action:'prev'})});
+document.getElementById('fnext').addEventListener('click',()=>{stopA();goTo(cur+1);track('flow_nav',{action:'next'})});
+pl.addEventListener('click',()=>{if(auto){stopA();return}track('flow_nav',{action:'play'});pl.textContent='■ Stop';if(cur>=steps.length-1)cur=-1;goTo(cur+1);auto=setInterval(()=>{if(cur>=steps.length-1){stopA();return}goTo(cur+1)},RM3?5000:3200)});
+['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(auto&&!(e.target&&e.target.closest&&e.target.closest('.flctl')))stopA()},{passive:true}));
+/* hero diagram nodes jump to matching step */
+const map={prompt:0,router:1,sv:2,sf:3,mcp:4,guard:5,answer:6};
+document.querySelectorAll('#arch .nd').forEach(g=>g.addEventListener('dblclick',()=>goTo(map[g.dataset.n]||0)));
+}
 }
 const cpm=document.getElementById('cpm');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aditya2garg@gmail.com');cpm.textContent='Email copied';track('copy_email',{link_location:'contact'})}catch(e){cpm.textContent='Copy blocked, use the address above'}setTimeout(()=>cpm.textContent='',2200)});
 }
