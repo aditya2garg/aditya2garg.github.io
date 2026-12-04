@@ -13,10 +13,29 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Aditya Garg, AI Engineer</title>
-<meta name="description" content="Aditya Garg is an AI engineer building production agents, evaluations and data systems at Indeed.">
+<meta name="description" content="Aditya Garg is an AI engineer at Indeed building production AI agents, LLM evaluations, RAG and Snowflake semantic layers. Open to Agentic AI, AI Engineer and Analytics Engineer roles.">
+<link rel="canonical" href="https://aditya2garg.github.io/">
+<meta name="author" content="Aditya Garg">
 <meta name="theme-color" content="#04050f">
+<meta property="og:type" content="profile">
+<meta property="og:site_name" content="Aditya Garg">
+<meta property="og:url" content="https://aditya2garg.github.io/">
 <meta property="og:title" content="Aditya Garg, AI Engineer">
-<meta property="og:image" content="headshot.jpg">
+<meta property="og:description" content="I build AI agents people at work rely on, and the evals that prove they're right. Agents, LLM evals, RAG and semantic layers at Indeed.">
+<meta property="og:image" content="https://aditya2garg.github.io/og-image.jpg">
+<meta property="og:image:secure_url" content="https://aditya2garg.github.io/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aditya Garg, AI engineer building production agents and the evals that prove they're right">
+<meta property="profile:first_name" content="Aditya">
+<meta property="profile:last_name" content="Garg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Aditya Garg, AI Engineer">
+<meta name="twitter:description" content="I build AI agents people at work rely on, and the evals that prove they're right.">
+<meta name="twitter:image" content="https://aditya2garg.github.io/og-image.jpg">
+<meta name="twitter:image:alt" content="Aditya Garg, AI engineer">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Aditya Garg","jobTitle":"AI Engineer","url":"https://aditya2garg.github.io/","image":"https://aditya2garg.github.io/headshot.jpg","sameAs":["https://www.linkedin.com/in/aditya2garg/","https://github.com/aditya2garg","https://public.tableau.com/app/profile/adityagarg/vizzes"],"alumniOf":["The University of Texas at Dallas","University of Mumbai"],"knowsAbout":["AI agents","LLM evaluation","RAG","Model Context Protocol","Snowflake","Python","Causal inference"]}</script>
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -367,7 +386,26 @@ const r=document.documentElement,tg=document.getElementById('tg');
 try{const s=localStorage.getItem('theme');if(s&&!r.dataset.theme)r.dataset.theme=s}catch(e){}
 tg.addEventListener('click',()=>{const cur=r.dataset.theme||(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');const nx=cur==='light'?'dark':'light';r.dataset.theme=nx;try{localStorage.setItem('theme',nx)}catch(e){}});
 const cp=document.getElementById('cp');
-const cpm=document.getElementById('cpm');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aditya2garg@gmail.com');cpm.textContent='Email copied'}catch(e){cpm.textContent='Copy blocked, use the address above'}setTimeout(()=>cpm.textContent='',2200)});
+
+const track=(n,p)=>{try{if(typeof gtag==='function')gtag('event',n,p)}catch(e){}};
+const where=el=>{const sec=el.closest('nav,header,section,footer,article');if(!sec)return 'page';if(sec.tagName==='ARTICLE'){const h=sec.querySelector('h3');return 'project: '+(h?h.textContent.trim():'card')}return sec.id||sec.tagName.toLowerCase()};
+document.addEventListener('click',e=>{
+  const a=e.target.closest('a');
+  if(a){const h=a.getAttribute('href')||'',loc=where(a),label=(a.getAttribute('aria-label')||a.textContent||'').trim().slice(0,80);
+    if(h.startsWith('mailto:'))track('click_email',{link_location:loc});
+    else if(/linkedin\.com/.test(h))track('click_linkedin',{link_location:loc,link_url:h});
+    else if(/github\.com\/aditya2garg\/?$/.test(h))track('click_github',{link_location:loc,link_url:h});
+    else if(/tableau\.com/.test(h))track('click_tableau',{link_location:loc,link_url:h});
+    else if(/\.pdf($|\?)/i.test(h))track('download_resume',{link_location:loc,link_url:h,file_name:h.split('/').pop()});
+    else if(h.startsWith('#'))track('click_nav',{link_location:loc,link_text:label,section:h.slice(1)});
+    else if(/^https?:/.test(h))track('click_outbound',{link_location:loc,link_text:label,link_url:h});
+    return}
+  const card=e.target.closest('article.card');
+  if(card){const h=card.querySelector('h3');track('click_project_card',{project_name:h?h.textContent.trim():'unknown'})}
+  const fb=e.target.closest('.flt button');
+  if(fb)track('filter_projects',{filter:fb.textContent.trim()});
+});
+const cpm=document.getElementById('cpm');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aditya2garg@gmail.com');cpm.textContent='Email copied';track('copy_email',{link_location:'contact'})}catch(e){cpm.textContent='Copy blocked, use the address above'}setTimeout(()=>cpm.textContent='',2200)});
 }
 </script>
 </body>
