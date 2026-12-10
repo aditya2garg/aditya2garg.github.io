@@ -188,7 +188,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
 .kbtn{height:40px;padding:0 10px;border-radius:10px;border:1px solid var(--rule);background:var(--card);color:var(--mute);cursor:pointer}
 .kbtn kbd{font:500 12px "JetBrains Mono",monospace}
 @media(hover:none),(max-width:640px){.kbtn{display:none}}
-.cpk{position:fixed;inset:0;z-index:50;display:grid;place-items:start center;padding-top:12vh}
+.cpk{position:fixed;inset:0;z-index:70;display:grid;place-items:start center;padding-top:12vh}
 .cpk[hidden]{display:none}
 .cpk-b{position:absolute;inset:0;background:rgba(2,4,20,.55);backdrop-filter:blur(3px)}
 .cpk-d{position:relative;width:min(560px,92vw);border:1px solid var(--rule);border-radius:14px;background:var(--card);box-shadow:0 20px 60px rgba(0,0,0,.45);overflow:hidden}
@@ -206,6 +206,17 @@ nav{z-index:10}
 .js-rv .rv.in{opacity:1;transform:none}
 @media(prefers-reduced-motion:reduce){.glw{display:none}.js-rv .rv{opacity:1;transform:none;transition:none}.fig .nd rect{transition:none}}
 
+.fov{position:fixed;inset:0;z-index:60;background:var(--bg)}
+.fov:not([hidden]){animation:fovin .22s ease-out}
+@keyframes fovin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.fovp{position:absolute;inset:0;overflow-y:auto;overscroll-behavior:contain}
+.fovbar{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,4vw,40px);background:var(--bg);border-bottom:1px solid var(--rule)}
+.fovt{font:500 13px "JetBrains Mono",monospace;color:var(--mute)}
+.fov #flow{padding-top:clamp(20px,3vw,36px)}
+.fov .flv{top:72px}
+html.fopen{overflow:hidden}
+@media(max-width:900px){.fov .flv{top:58px}}
+@media(prefers-reduced-motion:reduce){.fov:not([hidden]){animation:none}}
 .fl{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
 .flv{position:sticky;top:76px;align-self:start;z-index:2}
 .flfig{aspect-ratio:600/540}
@@ -287,7 +298,7 @@ main:focus{outline:none}
         </svg>
       </div>
       <p class="cap">How the agent platform I built for the marketing org handles a request, and what each part runs on.</p>
-      <div class="archp"><div class="archc"><a class="btn sm" id="play" href="#flow">Walk through a request ↓</a><span class="archs" id="archs">Or click any part of the diagram</span></div>
+      <div class="archp"><div class="archc"><a class="btn sm" id="play" href="#flow" aria-haspopup="dialog">▶ Walk through a request</a><span class="archs" id="archs">Or click any part of the diagram</span></div>
       <div class="archd" id="archd" aria-live="polite"><b>How it works.</b> A request moves from the prompt, through the intent router, to Snowflake agents, semantic views or MCP tools, then through guardrails to an answer that the eval suite scores.</div></div>
       <p class="hl">Recommended by the CMO to present at a <span class="n">6K+</span> employee AI town hall (Oct ’25).</p>
     </div>
@@ -299,18 +310,7 @@ main:focus{outline:none}
     <div><strong>$300K</strong><span>saved by catching a DDoS on an ML platform</span></div>
   </div>
 </header></div>
-<section id="flow"><div class="wrap">
-  <h2>How a request flows</h2>
-  <p class="sub">Scroll to follow one request through the agent platform. Click any arrow in the diagram to see what passes between two parts and why.</p>
-  <div class="fl">
-    <div class="flv"><div class="flsticky">
-      <div class="fig flfig" id="flowfig" role="group" aria-label="Agent platform diagram. Arrows are buttons that explain each handoff."></div>
-      <div class="flctl"><button type="button" class="btn sm" id="fprev">← Prev</button><button type="button" class="btn sm pri" id="fplay">▶ Play</button><button type="button" class="btn sm" id="fnext">Next →</button><span class="flpos" id="flpos">Step 1 of 8</span></div>
-      <div class="fled" id="fled" aria-live="polite"><b>Tip.</b> Click an arrow to see the handoff it represents.</div>
-    </div></div>
-    <div class="fls"><article class="fs" data-i="0" data-n="prompt" data-e=""><div class="fsn">Step 1 of 8</div><h3>Prompt: The question comes in</h3><p class="fsh"><span>Handoff</span>Employee → Slack Bolt app → intent router</p><p>An employee asks a question in plain language. The Slack Bolt app, built in Python and running on an Enterprise Multi-Tenancy Kubernetes wrapper, receives it and hands the prompt to the intent router.</p></article><article class="fs" data-i="1" data-n="router" data-e="p-r"><div class="fsn">Step 2 of 8</div><h3>Intent router: Work out what is being asked</h3><p class="fsh"><span>Handoff</span>Prompt → intent router</p><p>The router classifies the intent and decides where the question should go. If confidence is under 80%, it does not guess: YAML-defined fallback logic kicks in and the prompt goes to a human-in-the-loop review. Feedback on earlier responses is used to refine the agent’s reasoning.</p></article><article class="fs" data-i="2" data-n="sv" data-e="r-sv"><div class="fsn">Step 3 of 8</div><h3>Semantic views and skills: Match the intent to governed definitions</h3><p class="fsh"><span>Handoff</span>Intent router → semantic views and skills</p><p>Routing is built on the semantic layer. Legacy semantic models were migrated into dynamic semantic views, so each intent maps to a view or skill that defines its metrics consistently. The views are built in Snowflake and Python and versioned in Git.</p></article><article class="fs" data-i="3" data-n="sf" data-e="r-sf"><div class="fsn">Step 4 of 8</div><h3>Snowflake agents: Query the data</h3><p class="fsh"><span>Handoff</span>Intent router → Snowflake Cortex Agents → semantic views</p><p>Data questions go to Snowflake Cortex Agents. The agents query the semantic views on their own, so answers come from the same governed definitions every time, not from hand-written queries.</p></article><article class="fs" data-i="4" data-n="mcp" data-e="r-mcp"><div class="fsn">Step 5 of 8</div><h3>MCP tools: Call models and search</h3><p class="fsh"><span>Handoff</span>Intent router → MCP → OpenAI, Anthropic, Snowflake Cortex, Glean</p><p>When a question needs a model, a tool or company search, the platform makes tool calls over the Model Context Protocol. MCP connects OpenAI, Anthropic, Snowflake Cortex and Glean, which enables tool calling and structured reasoning across them.</p></article><article class="fs" data-i="5" data-n="guard" data-e="sf-g sv-g mcp-g"><div class="fsn">Step 6 of 8</div><h3>Guardrails and logging: Check and record everything</h3><p class="fsh"><span>Handoff</span>Agents and tools → guardrails → logs</p><p>Every result passes through guardrails. Execution runs with least-privilege access. The Slack Bolt app streams the response and logs the full request and response payload, the routing path, errors and user feedback in one place.</p></article><article class="fs" data-i="6" data-n="answer" data-e="g-a"><div class="fsn">Step 7 of 8</div><h3>Answer: Respond to the employee</h3><p class="fsh"><span>Handoff</span>Guardrails → employee in Slack</p><p>The answer streams back to the employee. Their feedback on it is captured with the rest of the log and feeds the human-in-the-loop loop described in step 2.</p></article><article class="fs" data-i="7" data-n="answer" data-e=""><div class="fsn">Step 8 of 8</div><h3>Evals: Prove it before it ships</h3><p class="fsh"><span>Handoff</span>Logged traffic → offline eval suite → release check</p><p>Offline, sampled real user traffic is scored by the eval suite with LLM-as-a-judge and golden sets on tool-call accuracy and answer correctness. Every release is checked against these evals before it ships, and real production failures go back into the golden set as regression tests.</p></article></div>
-  </div>
-</div></section>
+
 
 
 <section id="work"><div class="wrap">
@@ -432,6 +432,21 @@ main:focus{outline:none}
 </div></section>
 
 </main>
+<div class="fov" id="fov" hidden role="dialog" aria-modal="true" aria-labelledby="flowh"><div class="fovp" id="fovp">
+<div class="fovbar"><span class="fovt">Agent platform walkthrough</span><button type="button" class="btn sm" id="fclose" aria-label="Close walkthrough">✕ Close</button></div>
+<section id="flow"><div class="wrap">
+  <h2 id="flowh">How a request flows</h2>
+  <p class="sub">Scroll to follow one request through the agent platform. Click any arrow in the diagram to see what passes between two parts and why.</p>
+  <div class="fl">
+    <div class="flv"><div class="flsticky">
+      <div class="fig flfig" id="flowfig" role="group" aria-label="Agent platform diagram. Arrows are buttons that explain each handoff."></div>
+      <div class="flctl"><button type="button" class="btn sm" id="fprev">← Prev</button><button type="button" class="btn sm pri" id="fplay">▶ Play</button><button type="button" class="btn sm" id="fnext">Next →</button><span class="flpos" id="flpos">Step 1 of 8</span></div>
+      <div class="fled" id="fled" aria-live="polite"><b>Tip.</b> Click an arrow to see the handoff it represents.</div>
+    </div></div>
+    <div class="fls"><article class="fs" data-i="0" data-n="prompt" data-e=""><div class="fsn">Step 1 of 8</div><h3>Prompt: The question comes in</h3><p class="fsh"><span>Handoff</span>Employee → Slack Bolt app → intent router</p><p>An employee asks a question in plain language. The Slack Bolt app, built in Python and running on an Enterprise Multi-Tenancy Kubernetes wrapper, receives it and hands the prompt to the intent router.</p></article><article class="fs" data-i="1" data-n="router" data-e="p-r"><div class="fsn">Step 2 of 8</div><h3>Intent router: Work out what is being asked</h3><p class="fsh"><span>Handoff</span>Prompt → intent router</p><p>The router classifies the intent and decides where the question should go. If confidence is under 80%, it does not guess: YAML-defined fallback logic kicks in and the prompt goes to a human-in-the-loop review. Feedback on earlier responses is used to refine the agent’s reasoning.</p></article><article class="fs" data-i="2" data-n="sv" data-e="r-sv"><div class="fsn">Step 3 of 8</div><h3>Semantic views and skills: Match the intent to governed definitions</h3><p class="fsh"><span>Handoff</span>Intent router → semantic views and skills</p><p>Routing is built on the semantic layer. Legacy semantic models were migrated into dynamic semantic views, so each intent maps to a view or skill that defines its metrics consistently. The views are built in Snowflake and Python and versioned in Git.</p></article><article class="fs" data-i="3" data-n="sf" data-e="r-sf"><div class="fsn">Step 4 of 8</div><h3>Snowflake agents: Query the data</h3><p class="fsh"><span>Handoff</span>Intent router → Snowflake Cortex Agents → semantic views</p><p>Data questions go to Snowflake Cortex Agents. The agents query the semantic views on their own, so answers come from the same governed definitions every time, not from hand-written queries.</p></article><article class="fs" data-i="4" data-n="mcp" data-e="r-mcp"><div class="fsn">Step 5 of 8</div><h3>MCP tools: Call models and search</h3><p class="fsh"><span>Handoff</span>Intent router → MCP → OpenAI, Anthropic, Snowflake Cortex, Glean</p><p>When a question needs a model, a tool or company search, the platform makes tool calls over the Model Context Protocol. MCP connects OpenAI, Anthropic, Snowflake Cortex and Glean, which enables tool calling and structured reasoning across them.</p></article><article class="fs" data-i="5" data-n="guard" data-e="sf-g sv-g mcp-g"><div class="fsn">Step 6 of 8</div><h3>Guardrails and logging: Check and record everything</h3><p class="fsh"><span>Handoff</span>Agents and tools → guardrails → logs</p><p>Every result passes through guardrails. Execution runs with least-privilege access. The Slack Bolt app streams the response and logs the full request and response payload, the routing path, errors and user feedback in one place.</p></article><article class="fs" data-i="6" data-n="answer" data-e="g-a"><div class="fsn">Step 7 of 8</div><h3>Answer: Respond to the employee</h3><p class="fsh"><span>Handoff</span>Guardrails → employee in Slack</p><p>The answer streams back to the employee. Their feedback on it is captured with the rest of the log and feeds the human-in-the-loop loop described in step 2.</p></article><article class="fs" data-i="7" data-n="answer" data-e=""><div class="fsn">Step 8 of 8</div><h3>Evals: Prove it before it ships</h3><p class="fsh"><span>Handoff</span>Logged traffic → offline eval suite → release check</p><p>Offline, sampled real user traffic is scored by the eval suite with LLM-as-a-judge and golden sets on tool-call accuracy and answer correctness. Every release is checked against these evals before it ships, and real production failures go back into the golden set as regression tests.</p></article></div>
+  </div>
+</div></section>
+</div></div>
 <div class="cpk" id="cpk" hidden><div class="cpk-b" data-x="1"></div><div class="cpk-d" role="dialog" aria-modal="true" aria-label="Command palette"><input id="cpki" type="text" placeholder="Jump to a section, project or link…" aria-label="Search commands" autocomplete="off" spellcheck="false" role="combobox" aria-expanded="true" aria-controls="cpkl"><ul id="cpkl" role="listbox"></ul><div class="cpk-h"><span>↑↓ to move</span><span>Enter to select</span><span>Esc to close</span></div></div></div>
 <div class="glw" id="glw" aria-hidden="true"></div>
 <footer><div class="wrap"><span>© 2026 Aditya Garg</span><span class="love"><span class="hrt" aria-hidden="true">♥</span> Built with love using <a href="https://claude.ai">Claude</a></span><span>United States</span></div></footer>
@@ -559,9 +574,9 @@ if(gw&&!RM2&&matchMedia('(hover:hover) and (pointer:fine)').matches){let x=0,y=0
 const cp=document.getElementById('cpk'),ci=document.getElementById('cpki'),cl=document.getElementById('cpkl'),kb=document.getElementById('kbtn');
 let items=[],sel=0,last=null;
 const jump=id=>{const el=document.getElementById(id);if(el){if(el.hidden){const a=document.querySelector('.flt button[data-f=all]');a&&a.click()}el.scrollIntoView({behavior:RM2?'auto':'smooth',block:id==='top'?'start':'center'});if(el.tagName==='ARTICLE'){el.classList.add('flash');setTimeout(()=>el.classList.remove('flash'),1600)}}};
-const build=()=>{const S=[['Top','top','Section'],['How a request flows','flow','Section'],['Selected work','work','Section'],['Experience','experience','Section'],['Skills','skills','Section'],['Contact','contact','Section']].map(([t,id,k])=>({t,k,f:()=>jump(id)}));
+const build=()=>{const S=[['Top','top','Section'],['Selected work','work','Section'],['Experience','experience','Section'],['Skills','skills','Section'],['Contact','contact','Section']].map(([t,id,k])=>({t,k,f:()=>jump(id)}));
  const P=[...document.querySelectorAll('article.card')].map(c=>{const h=c.querySelector('h3'),t=h?h.textContent.trim():'';if(!c.id)c.id='p-'+t.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');const eb=c.querySelector('.eb');return{t,k:'Project',s:eb?eb.textContent:'',f:()=>jump(c.id)}});
- const A=[{t:'Walk through a request (agent diagram)',k:'Action',f:()=>{jump('flow');setTimeout(()=>{const b=document.getElementById('fplay');b&&b.click()},RM2?0:600)}},
+ const A=[{t:'Walk through a request (agent diagram)',k:'Action',f:()=>{window.flowOpen&&window.flowOpen('palette')}},
   {t:'Copy email address',k:'Action',f:()=>{navigator.clipboard&&navigator.clipboard.writeText('aditya2garg@gmail.com').catch(()=>{})}},
   {t:'Email Aditya',k:'Link',f:()=>{location.href='mailto:aditya2garg@gmail.com'}},
   {t:'LinkedIn',k:'Link',f:()=>window.open('https://www.linkedin.com/in/aditya2garg/','_blank','noopener')},
@@ -623,7 +638,17 @@ pl.addEventListener('click',()=>{if(auto){stopA();return}track('flow_nav',{actio
 ['wheel','touchstart','keydown'].forEach(ev=>addEventListener(ev,e=>{if(auto&&!(e.target&&e.target.closest&&e.target.closest('.flctl')))stopA()},{passive:true}));
 /* hero diagram nodes jump to matching step */
 const map={prompt:0,router:1,sv:2,sf:3,mcp:4,guard:5,answer:6};
-document.querySelectorAll('#arch .nd').forEach(g=>g.addEventListener('dblclick',()=>goTo(map[g.dataset.n]||0)));
+
+const ov=document.getElementById('fov'),ovp=document.getElementById('fovp'),fc=document.getElementById('fclose');let opener=null;
+const fopen=(src,i)=>{if(!ov.hidden)return;opener=document.activeElement;ov.hidden=false;document.documentElement.classList.add('fopen');ovp.scrollTop=0;cur=-1;set(i||0);if(i)steps[i].scrollIntoView({block:'center'});fc.focus();track('flow_open',{source:src||'button'});if(location.hash!=='#flow')history.pushState(null,'','#flow')};
+const fclose=(fromPop)=>{if(ov.hidden)return;stopA();ov.hidden=true;document.documentElement.classList.remove('fopen');if(!fromPop&&location.hash==='#flow')history.back();opener&&opener.focus&&opener.focus()};
+window.flowOpen=fopen;
+fc.addEventListener('click',()=>fclose());
+document.getElementById('play').addEventListener('click',e=>{e.preventDefault();fopen('hero_button')});
+ov.addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();fclose()}else if(e.key==='Tab'){const f=[...ov.querySelectorAll('button,a[href],[tabindex="0"]')].filter(x=>x.getClientRects().length);if(!f.length)return;const a=f[0],z=f[f.length-1];if(e.shiftKey&&document.activeElement===a){e.preventDefault();z.focus()}else if(!e.shiftKey&&document.activeElement===z){e.preventDefault();a.focus()}}});
+addEventListener('popstate',()=>{if(location.hash==='#flow')fopen('url');else fclose(true)});
+if(location.hash==='#flow')fopen('url');
+document.querySelectorAll('#arch .nd').forEach(g=>g.addEventListener('dblclick',()=>fopen('hero_node',map[g.dataset.n]||0)));
 }
 }
 const cpm=document.getElementById('cpm');cp.addEventListener('click',async()=>{try{await navigator.clipboard.writeText('aditya2garg@gmail.com');cpm.textContent='Email copied';track('copy_email',{link_location:'contact'})}catch(e){cpm.textContent='Copy blocked, use the address above'}setTimeout(()=>cpm.textContent='',2200)});
