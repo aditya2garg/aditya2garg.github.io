@@ -254,7 +254,7 @@ main:focus{outline:none}
     <div>
       <div class="id"><picture><source srcset="headshot.webp" type="image/webp"><img class="av" src="headshot-224.jpg" width="112" height="112" alt="Aditya Garg" fetchpriority="high" decoding="async"></picture><div><h1>Aditya Garg</h1></div></div>
       <p class="tag">AI engineer building agents people at work rely on, and the evals that prove they're right.</p>
-      <p class="lede">At Indeed I work on the infrastructure behind Crystal, the company-wide AI agent: the evaluations that gate its releases, the semantic layer it queries, and the skills it calls. Before that I spent seven years in analytics and data engineering, which is why I care whether an answer is correct, not just whether it sounds correct.</p>
+      <p class="lede">At Indeed I work on the infrastructure behind the company-wide AI agent: the evaluations that gate its releases, the semantic layer it queries, and the skills it calls. Before that I spent seven years in analytics and data engineering, which is why I care whether an answer is correct, not just whether it sounds correct.</p>
       <p class="meta">Austin, TX · San Francisco Bay Area · Remote</p>
       <div class="cta">
         <a class="btn pri" href="#work">See the work</a>
@@ -286,10 +286,10 @@ main:focus{outline:none}
           </g>
         </svg>
       </div>
-      <p class="cap">How the agent platform I built for Indeed Marketing handles a request, and what each part runs on.</p>
+      <p class="cap">How the agent platform I built for the marketing org handles a request, and what each part runs on.</p>
       <div class="archp"><div class="archc"><a class="btn sm" id="play" href="#flow">Walk through a request ↓</a><span class="archs" id="archs">Or click any part of the diagram</span></div>
       <div class="archd" id="archd" aria-live="polite"><b>How it works.</b> A request moves from the prompt, through the intent router, to Snowflake agents, semantic views or MCP tools, then through guardrails to an answer that the eval suite scores.</div></div>
-      <p class="hl">Recommended by the CMO to present at the GRO org (<span class="n">6K+</span> employees) AI Spotlight town hall (Oct ’25).</p>
+      <p class="hl">Recommended by the CMO to present at a <span class="n">6K+</span> employee AI town hall (Oct ’25).</p>
     </div>
   </div>
   <div class="stats">
@@ -323,17 +323,17 @@ main:focus{outline:none}
         <circle cx="50" cy="100" r="20" fill="var(--acc)"/><text x="50" y="104" text-anchor="middle" font-size="10" font-weight="700" style="fill:var(--bg)">Agent</text>
         <g><rect x="128" y="17" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
         <g transform="translate(140 28)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l8 3v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></g>
-        <text x="174" y="37" font-size="12.5" font-weight="700">Marketing claims</text><text x="174" y="52" font-size="10.5" fill="var(--mute)">Approved Data Hub</text></g>
+        <text x="174" y="37" font-size="12.5" font-weight="700">Marketing claims</text><text x="174" y="52" font-size="10.5" fill="var(--mute)">Governed data hub</text></g>
         <g><rect x="128" y="77" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
         <g transform="translate(140 88)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></g>
-        <text x="174" y="97" font-size="12.5" font-weight="700">Jobseeker Marketing</text><text x="174" y="112" font-size="10.5" fill="var(--mute)">Analytics</text></g>
+        <text x="174" y="97" font-size="12.5" font-weight="700">Growth marketing</text><text x="174" y="112" font-size="10.5" fill="var(--mute)">Analytics</text></g>
         <g><rect x="128" y="137" width="196" height="46" rx="10" fill="var(--card)" stroke="var(--rule)"/>
         <g transform="translate(140 148)" fill="none" stroke="var(--acc)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 7c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/><path d="M2 13c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/><path d="M2 19c3-3 5 3 8 0s5-3 8 0 3 0 4-1"/></g>
-        <text x="174" y="157" font-size="12.5" font-weight="700">Marketing Technology</text><text x="174" y="172" font-size="10.5" fill="var(--mute)">Data streams</text></g>
+        <text x="174" y="157" font-size="12.5" font-weight="700">Marketing technology</text><text x="174" y="172" font-size="10.5" fill="var(--mute)">Event data streams</text></g>
         <circle cx="372" cy="100" r="10" fill="var(--num)"/></svg></div>
-      <div class="bd"><span class="eb">Agentic AI · Indeed</span><h3>Agent platform for Indeed Marketing</h3>
+      <div class="bd"><span class="eb">Agentic AI · Indeed</span><h3>Agent platform for a marketing org</h3>
         <p>A Slack Bolt daemon (app) built in Python and hosted on an Enterprise Multi-Tenancy Kubernetes wrapper that connects OpenAI, Anthropic, Snowflake Cortex and Glean through MCP. An intent router sends each prompt to the right Snowflake agent and semantic views. Low-confidence prompts fall back to a human, and the app logs every route, error and rating.</p>
-        <p class="res">In daily use across Indeed Marketing.</p>
+        <p class="res">In daily use across the marketing org.</p>
         <div class="chips"><span>Python</span><span>Kubernetes</span><span>MCP</span><span>Snowflake Cortex</span><span>Slack Bolt</span></div></div>
     </article>
     <article class="card">
@@ -343,8 +343,8 @@ main:focus{outline:none}
         <rect x="190" y="90" width="170" height="16" rx="8" fill="var(--card)"/><rect x="190" y="90" width="128" height="16" rx="8" fill="var(--acc)"/>
         <rect x="190" y="140" width="170" height="16" rx="8" fill="var(--card)"/><rect x="190" y="140" width="165" height="16" rx="8" fill="var(--num)"/></g>
         <line x1="306" y1="28" x2="306" y2="170" stroke="var(--mute)" stroke-dasharray="4 4"/><text x="310" y="186" font-size="11" fill="var(--mute)">release gate</text></svg></div>
-      <div class="bd"><span class="eb">LLM evaluation · Indeed</span><h3>Offline eval suite for Crystal</h3>
-        <p>Crystal is Indeed's company-wide AI agent, and these evals decide what ships. I build and maintain offline evals for <span class="n">8+</span> of its agents in the central eval workflow: <span class="n">4 to 5</span> built from sampled real user traffic and <span class="n">2 to 3</span> migrated in. Each release is scored with LLM-as-a-judge and golden sets on tool-call accuracy and answer correctness, so every agent team works to the same quality bar and regressions are caught before employees see them. Built largely with Claude Code.</p>
+      <div class="bd"><span class="eb">LLM evaluation · Indeed</span><h3>Offline eval suite for a company-wide AI agent</h3>
+        <p>These evals decide what ships in Indeed's company-wide AI agent. I build and maintain offline evals for <span class="n">8+</span> of its agents in the central eval workflow: <span class="n">4 to 5</span> built from sampled real user traffic and <span class="n">2 to 3</span> migrated in. Each release is scored with LLM-as-a-judge and golden sets on tool-call accuracy and answer correctness, so every agent team works to the same quality bar and regressions are caught before employees see them. Built largely with Claude Code.</p>
         <p class="res">Every release is gated on these evals.</p>
         <div class="chips"><span>Claude Code</span><span>LLM-as-a-judge</span><span>Golden sets</span><span>Release gating</span></div></div>
     </article>
@@ -355,7 +355,7 @@ main:focus{outline:none}
         <rect x="150" y="42" width="80" height="36" rx="8" fill="var(--card)" stroke="var(--rule)"/><text x="190" y="65" text-anchor="middle" font-size="12">Keyword</text>
         <rect x="150" y="122" width="80" height="36" rx="8" fill="var(--card)" stroke="var(--rule)"/><text x="190" y="145" text-anchor="middle" font-size="12">Vector</text>
         <rect x="280" y="78" width="96" height="44" rx="8" fill="var(--acc)"/><text x="328" y="105" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--bg)">Re-rank</text></svg></div>
-      <div class="bd"><span class="eb">RAG · Indeed</span><h3>Retrieval redesign for the Claims Data agent</h3>
+      <div class="bd"><span class="eb">RAG · Indeed</span><h3>Retrieval redesign for a marketing-claims agent</h3>
         <p>Coached senior engineers through rebuilding retrieval for the agent that pulls stats for sales pitches, moving to hybrid retrieval with re-ranking.</p>
         <p class="res">More accurate answers, delivered faster.</p>
         <div class="chips"><span>RAG</span><span>Hybrid retrieval</span><span>Re-ranking</span></div></div>
@@ -389,10 +389,10 @@ main:focus{outline:none}
   <p class="sub">Seven years from data operations to analytics engineering to AI engineering.</p>
   <div class="xp">
     <div class="job"><h3>AI Engineer · Indeed</h3><div class="when">Oct 2024 to now</div><ul>
-      <li>Core infrastructure for Crystal, Indeed's company-wide agent: offline evals for <b>8+</b> agents (<b>4 to 5</b> built, <b>2 to 3</b> migrated into the central workflow), semantic views and skill integrations.</li>
-      <li>Ran agent-lint on the Client Insights Agent to align it with Employer Analytics, closing <b>10+</b> tickets in a month through CI/CD.</li>
-      <li>Architected the agent platform Indeed Marketing uses day to day, with MCP tool calling across OpenAI, Anthropic, Snowflake Cortex and Glean.</li>
-      <li>Built the semantic layer behind the Client Insights Agent (<b>1,500+</b> users) and fixed the upstream data issues that skewed its answers.</li></ul></div>
+      <li>Core infrastructure for Indeed's company-wide AI agent: offline evals for <b>8+</b> agents (<b>4 to 5</b> built, <b>2 to 3</b> migrated into the central workflow), semantic views and skill integrations.</li>
+      <li>Linted the context of a client insights agent to align it with the employer analytics product, closing <b>10+</b> tickets in a month through CI/CD.</li>
+      <li>Architected the agent platform the marketing org uses day to day, with MCP tool calling across OpenAI, Anthropic, Snowflake Cortex and Glean.</li>
+      <li>Built the semantic layer behind a client insights agent (<b>1,500+</b> users) and fixed the upstream data issues that skewed its answers.</li></ul></div>
     <div class="job"><h3>Business Intelligence Engineer · Indeed</h3><div class="when">Dec 2022 to Oct 2024</div><ul>
       <li>Matched-market causal test showing <b>+64K</b> incremental apply starts from an offline campaign.</li>
       <li>Prophet forecasts for <b>$67M</b> in marketing metrics; analysis for a <b>$40M</b> budget that fed a <b>16%</b> YoY lift in applies at <b>13%</b> lower cost per apply.</li></ul></div>
@@ -439,10 +439,10 @@ main:focus{outline:none}
 <script>
 {
 const P=[
- {f:'ai',e:'Agent quality · Indeed',t:'Agent-lint for the Client Insights Agent',d:'The Client Insights Agent has 1,500+ users. I linted its context so its answers line up with Employer Analytics, Indeed\'s employer-facing analytics tool. Lint themes covered undated questions, metric alignment and tool calling. Each fix was planned, tested and shipped to production through CI/CD, with Claude Code used throughout.',r:'10+ tickets closed in a month, improving accuracy, semantic coverage and routing.',c:['Claude Code','Agent evals','Snowflake','CI/CD','Python']},
- {f:'ai',e:'Semantic layer · Indeed',t:'Semantic layer for Glassdoor Branding Narrative',h:'I owned end-to-end development of the Glassdoor Branding Narrative used by the Client Insights Agent. I found the source tables behind client branding metrics, including Glassdoor Iceberg tables, worked out which ones the agent should trust, and traced stale numbers to broken upstream ORC jobs that I got fixed with Data Engineering. Then I designed, tested and shipped the production Snowflake semantic views the agent queries, versioned in Git.',r:'Accurate branding metrics that now power Indeed + Glassdoor client pitch decks.',c:['Snowflake','Semantic views','Iceberg','Python','Git']},
+ {f:'ai',e:'Agent quality · Indeed',t:'Context linting for a client insights agent',d:'The client insights agent has 1,500+ users. I linted its context so its answers line up with the employer-facing analytics product. Lint themes covered undated questions, metric alignment and tool calling. Each fix was planned, tested and shipped to production through CI/CD, with Claude Code used throughout.',r:'10+ tickets closed in a month, improving accuracy, semantic coverage and routing.',c:['Claude Code','Agent evals','Snowflake','CI/CD','Python']},
+ {f:'ai',e:'Semantic layer · Indeed',t:'Semantic layer for employer-branding metrics',h:'I owned end-to-end development of the employer-branding semantic layer used by the client insights agent. I found the source tables behind client branding metrics, including Iceberg tables, worked out which ones the agent should trust, and traced stale numbers to broken upstream ORC jobs that I got fixed with Data Engineering. Then I designed, tested and shipped the production Snowflake semantic views the agent queries, versioned in Git.',r:'Accurate employer-branding metrics that now power client pitch decks.',c:['Snowflake','Semantic views','Iceberg','Python','Git']},
  {f:'ai',e:'Personal project · 2026',t:'jobhunt: an AI job-search agent',d:'Tracks 250+ companies across their career boards plus big-tech job APIs and scores each posting against my resume with an explainable 10-factor model. Strong matches get an LLM second opinion, a read-only Gmail sync tracks application status, and resume rewrites pass fact and layout guardrails.',r:'Scores about 1,700 postings in around 15 seconds.',c:['Python','LLM review','Gmail API','SQLite']},
- {f:'an',e:'Marketing science · Indeed',t:'Channel forecasts and spend strategy for Career Scout',h:'I mapped how each Career Scout marketing channel performs: DSPs such as Moloco, App Store ads, paid, social, organic, brand and campaign spend. I reconciled web and app attribution across the full user lifecycle, from first awareness to monthly active use of the app\'s AI features, then advised marketing on where to spend, backed by analysis, projections and forecasts. I used <a href="https://facebook.github.io/prophet/">Prophet</a> because marketing data has strong weekly and yearly seasonality, holiday and campaign spikes, and trend shifts when spend changes, all of which Prophet models directly. Its trend and seasonality components are also easy to walk marketers through.',r:'Forecasts covered $67M in marketing metrics.',c:[{t:'Prophet',u:'https://facebook.github.io/prophet/'},'Python','SQL']},
+ {f:'an',e:'Marketing science · Indeed',t:'Channel forecasts and spend strategy for a consumer AI app',h:'I mapped how each marketing channel for a consumer AI career app performs: DSPs such as Moloco, App Store ads, paid, social, organic, brand and campaign spend. I reconciled web and app attribution across the full user lifecycle, from first awareness to monthly active use of the app\'s AI features, then advised marketing on where to spend, backed by analysis, projections and forecasts. I used <a href="https://facebook.github.io/prophet/">Prophet</a> because marketing data has strong weekly and yearly seasonality, holiday and campaign spikes, and trend shifts when spend changes, all of which Prophet models directly. Its trend and seasonality components are also easy to walk marketers through.',r:'Forecasts covered $67M in marketing metrics.',c:[{t:'Prophet',u:'https://facebook.github.io/prophet/'},'Python','SQL']},
  {f:'an',e:'Growth analytics · Indeed',t:'Analytics for growth and lifecycle marketing',d:'Analysis and Airflow pipelines for 30+ marketing stakeholders and senior leadership on acquisition, engagement and retention.',r:'16% YoY lift in applies at 13% lower cost per apply.',c:['Airflow','SQL','Tableau']},
  {f:'de',e:'Cloud cost · Domino Data Lab',t:'Cloud cost and billing cleanup',d:'Spotted a DDoS attack on the MLOps platform from cost data and rebuilt how Accounting billed customers for cloud usage across AWS, Azure and GCP.',r:'$300K saved, 25% lower monthly spend, 30% fewer billing errors.',c:['AWS','Azure','GCP']},
  {f:'de',e:'Data platform · Domino Data Lab',t:'Finance data integration and warehouse migration',d:'ETL workflows with IICS, REST APIs and JDBC for the finance planning system, and the move from legacy systems to a central warehouse with better PII controls. Built KPI reporting for the CTO.',r:'Lower latency and cost, one source of truth for finance.',c:['IICS','REST APIs','ETL']}
