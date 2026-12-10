@@ -358,7 +358,7 @@ main:focus{outline:none}
         <rect x="314" y="74" width="78" height="52" rx="8" fill="var(--acc)"/><text x="353" y="97" text-anchor="middle" font-size="12" font-weight="700" style="fill:var(--bg)">Re-rank</text><text x="353" y="113" text-anchor="middle" font-size="9.5" style="fill:var(--bg)">cross-encoder</text></svg></div>
       <div class="bd"><span class="eb">RAG · Indeed</span><h3>Hybrid retrieval redesign for a marketing-claims agent</h3>
         <p>Coached senior engineers through rebuilding retrieval for the agent that pulls approved stats for sales pitches. Keyword search alone misses paraphrased questions, and vector search alone blurs exact terms and figures, so the redesign runs BM25 keyword search and dense vector search side by side, merges the two rankings with reciprocal rank fusion (RRF), then re-ranks the top candidates with a cross-encoder before the agent answers.</p>
-        <p class="res">More accurate answers, delivered faster.</p>
+        <p class="res">Answer accuracy up from <span class="n">53%</span> to <span class="n">78%</span>, and p95 latency down from over <span class="n">60s</span> to under <span class="n">30s</span>.</p>
         <div class="chips"><span>RAG</span><span>BM25</span><span>Vector search</span><span>RRF</span><span>Cross-encoder re-ranking</span></div></div>
     </article>
     <article class="card">
